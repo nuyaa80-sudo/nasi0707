@@ -157,6 +157,11 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 16px 40p
         <div class="f"><label>수리논술 실력 <span class="rv" id="rvEssay"></span></label><input type="range" id="inEssay" min="1" max="5" value="2"><div class="hint">미적분·확률 서술형 풀이, 증명 능력</div></div>
         <div class="f"><label>출결</label>
           <select id="inAtt"><option value="2">미인정 결석·지각 없음</option><option value="1">1~2회</option><option value="0">3회 이상</option></select></div>
+        <div class="f"><label>고등학교 소재 지역 <span class="hint">(지역인재 전형 자격)</span></label>
+          <select id="inRegion"></select>
+          <div class="hint">고교 입학~졸업 전 과정을 그 지역에서 이수해야 해요. 약학과 지역인재는 중학교도 비수도권에서 다니고 그 지역에 거주해야 해요.</div></div>
+        <div class="f"><label>중학교도 비수도권에서 졸업했나요? <span class="hint">(약학 지역인재)</span></label>
+          <select id="inMiddle"><option value="1">예</option><option value="0">아니요</option></select></div>
         <div class="f" style="grid-column:1/-1"><label>이수했거나 이수 예정인 권장과목 <span class="hint">(희망 계열에 맞게 자동 표시)</span></label><div class="checks" id="inCourses"></div></div>
       </div>
       <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
@@ -188,7 +193,8 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 16px 40p
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TIER_NAME = {1:"최상위",2:"상위",3:"중상위",4:"중위"};
+const TIER_NAME = {1:"최상위",2:"상위",3:"중상위",4:"중위",5:"중위·거점",6:"지역거점"};
+$("#inRegion").innerHTML = Object.entries(REGIONS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
 const TYPES = ["교과","종합","논술","정시"];
 const TYPE_COLOR = {교과:"var(--t-교과)",종합:"var(--t-종합)",논술:"var(--t-논술)",정시:"var(--t-정시)"};
 
@@ -250,6 +256,8 @@ function renderUniDetail(){
   $("#uniDetail").innerHTML = `
     <h2>${esc(u.name)}</h2>
     <div class="sub">분석용 구분: ${TIER_NAME[u.tier]}권 · 학과를 누르면 계열별 준비 가이드가 바뀝니다</div>
+    ${u.verified ? `<div class="sub" style="color:var(--good);font-weight:700">✔ 대학 2028학년도 대학입학전형 시행계획 원문(2026.4)을 직접 확인한 내용입니다</div>` : ""}
+    ${u.region ? `<div class="notice" style="margin:8px 0">📍 <b>지역인재 전형</b> 지원 가능 지역: <b>${esc(u.regionLabel)}</b> 고교에서 입학~졸업 전 과정 이수. 약학과 지역인재는 2022학년도 이후 중학교 입학자(현 고2 포함)라면 <b>비수도권 중학교 졸업 + 재학 기간 거주</b> 요건도 충족해야 합니다.</div>` : ""}
     <div class="deptbtns">${depts.map((x,i) => `<button class="dept ${curDept && x.d===curDept.d?"on":""}" data-i="${i}"><span style="color:${MAJORS[x.k].color}">●</span> ${esc(x.d)}</button>`).join("")}</div>
     ${pharmOnly ? `<div class="notice" style="margin:6px 0">💊 약학과는 같은 전형이라도 <b>수능최저가 더 높게</b> 설정되는 경우가 많습니다(표의 '약학' 기준 참고).</div>` : ""}
     <h3>수시</h3>
@@ -293,6 +301,7 @@ function analyze(){
   const naesin = +$("#inNaesin").value, core = +$("#inCore").value, mock = +$("#inMock").value, math = +$("#inMath").value;
   const trend = +$("#inTrend").value, depth = +$("#inDepth").value, fit = +$("#inFit").value;
   const itv = +$("#inItv").value, essay = +$("#inEssay").value, att = +$("#inAtt").value;
+  const region = $("#inRegion").value, middleOK = $("#inMiddle").value === "1";
   const nCourse = $("#inCourses").querySelectorAll("input:checked").length;
   const totalCourse = MAJOR_GUIDE[major].courses.length;
   if(!(naesin>=1 && naesin<=5 && core>=1 && core<=5 && mock>=1 && mock<=9)){ alert("성적 범위를 확인해 주세요. 내신 1.0~5.0, 모의고사 1~9"); return; }
@@ -326,22 +335,30 @@ function analyze(){
   if(itv >= 4) why.push("면접 자신감이 높아 <b>면접형 학종</b>(성균관대 과학인재, 고려대 학업우수형, 경희대 면접형 등)이 잘 맞습니다.");
   if(att === 0) why.push("출결이 여러 대학(서강·이화·중앙·한양 논술 등)에서 감점 요인이 됩니다. 남은 기간 출결 관리가 중요합니다.");
   if(major === "pharm") why.push("약학과는 같은 대학 내 다른 학과보다 기준이 한 단계 높습니다(추정 기준에 반영함).");
+  const localUnis = UNIVERSITIES.filter(u => u.region === region && u.majors[major]).map(u => u.short);
+  if(localUnis.length){
+    if(major === "pharm" && !middleOK) why.push(`${REGIONS[region]} 지역 고교생이지만 중학교 요건을 충족하지 못해 <b>약학과 지역인재 전형</b>에는 지원할 수 없습니다. 일반 전형으로 판단했습니다.`);
+    else why.push(`${REGIONS[region]} 고교생이라 <b>${localUnis.join("·")}</b>의 <b>지역인재 전형</b>에 지원할 수 있습니다. 지역인재 전형은 경쟁 범위가 좁아 일반 전형보다 유리합니다(추천에 반영함).`);
+  }
 
   /* 대학 추천 */
   const recos = [];
   UNIVERSITIES.filter(u => u.majors[major]).forEach(u => {
-    const cut = TIER_CUTS[u.tier], pb = major === "pharm" ? PHARM_BONUS : {교과:0,종합:0,mock:0};
+    const cut = major === "pharm" ? PHARM_CUTS[u.tier] : TIER_CUTS[u.tier], pb = {교과:0,종합:0,mock:0};
     const opts = [];
-    const kCut = cut.교과 + pb.교과;
-    const jCut = cut.종합 + pb.종합 + (R - 60) / 100 * 0.8;   // 학생부가 좋으면 기준 완화
-    const mCut = cut.mock + pb.mock;
+    // 지역인재 자격 (약학은 중학교 요건까지)
+    const local = u.region && u.region === region && (major !== "pharm" || middleOK);
+    const rb = !local ? {교과:0,종합:0,mock:0} : major === "pharm" ? {교과:0.05,종합:0.1,mock:0.2} : REGIONAL_BONUS;
+    const kCut = cut.교과 + pb.교과 + rb.교과;
+    const jCut = cut.종합 + pb.종합 + rb.종합 + (R - 60) / 100 * 0.8;   // 학생부가 좋으면 기준 완화
+    const mCut = cut.mock + pb.mock + rb.mock;
     const lvl = (mine, c, w) => mine <= c - w ? "안정" : mine <= c + w * 0.3 ? "적정" : mine <= c + w ? "상향" : null;
     const hasType = t => u.susi.some(s => s.type === t);
     if(hasType("교과")){ const l = lvl(naesin, kCut, 0.1); if(l) opts.push(["교과", l]); }
     if(hasType("종합") && (R >= 50 || u.tier >= 3)){ const l = lvl(core, jCut, 0.2); if(l) opts.push(["종합", l]); }
     if(hasType("논술") && essay >= 3){ const l = lvl(mock, mCut + 0.4, 0.3); if(l) opts.push(["논술", l]); }
     if(!/폐지/.test(u.jungsi[0].method)){ const l = lvl(mock, mCut, 0.2); if(l) opts.push(["정시", l]); }
-    if(opts.length) recos.push({u, opts});
+    if(opts.length) recos.push({u, opts, local});
   });
   const ord = {안정:0, 적정:1, 상향:2};
   recos.sort((a,b) => a.u.tier - b.u.tier || Math.min(...a.opts.map(o=>ord[o[1]])) - Math.min(...b.opts.map(o=>ord[o[1]])));
@@ -355,9 +372,9 @@ function analyze(){
     <h3>왜 이렇게 나왔나요?</h3>
     <ul class="clean">${why.map(w => `<li>${w}</li>`).join("")}</ul>
     <h3>노려볼 만한 대학·전형 (추정)</h3>
-    ${recos.length ? `<div class="reco">${recos.map(r => `<div class="card"><b>${esc(r.u.short)}</b> <span class="sub">${esc(r.u.majors[major][0])}</span>
+    ${recos.length ? `<div class="reco">${recos.map(r => `<div class="card"><b>${esc(r.u.short)}</b> <span class="sub">${esc(r.u.majors[major][0])}</span>${r.local ? ` <span class="lvl 안정">지역인재 가능</span>` : ""}
       <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${r.opts.map(([t,l]) => `<span><span class="tag ${t}">${t}</span> <span class="lvl ${l}">${l}</span></span>`).join("")}</div></div>`).join("")}</div>`
-      : `<p>현재 입력 기준으로 목록의 대학은 모두 상향 이상입니다. 목록에 없는 다른 대학(수도권·지방 거점국립대 등)도 어디가에서 함께 찾아보세요.</p>`}
+      : `<p>현재 입력 기준으로 목록의 대학은 모두 상향 이상입니다. 목록에 없는 다른 대학도 어디가에서 함께 찾아보세요.</p>`}
     <p class="sub" style="margin-top:12px">※ 5등급제 첫해라 실제 합격선(입결)이 없습니다. 위 결과는 2027 이전 입결과 등급 비율 변화를 바탕으로 한 대략적인 추정이며, 상담 참고용으로만 사용하세요.</p>`;
   $("#result").scrollIntoView({behavior:"smooth", block:"start"});
 }
