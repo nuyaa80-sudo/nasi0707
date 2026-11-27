@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2028 이공·약학 입시 길잡이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1b2130; --sub:#5b6476; --line:#e3e6ee;
+  --brand:#2f5bd8; --brand-soft:#e8eefc; --warn:#b45309; --warn-soft:#fff4e0;
+  --good:#0f8a5f; --good-soft:#e3f6ee; --bad:#c2410c;
+  --t-교과:#2f7de1; --t-종합:#14a37f; --t-논술:#8b5cf6; --t-정시:#e0583b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11141b; --card:#1a1f2a; --ink:#e8ebf2; --sub:#9aa3b5; --line:#2b3242;
+    --brand:#7b9cff; --brand-soft:#232c45; --warn:#f5b454; --warn-soft:#3a2d16;
+    --good:#4cd39a; --good-soft:#173328; --bad:#ff8a5c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11141b; --card:#1a1f2a; --ink:#e8ebf2; --sub:#9aa3b5; --line:#2b3242;
+  --brand:#7b9cff; --brand-soft:#232c45; --warn:#f5b454; --warn-soft:#3a2d16;
+  --good:#4cd39a; --good-soft:#173328; --bad:#ff8a5c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;font-size:15px}
+a{color:var(--brand)}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+h1{font-size:20px;margin:0;font-weight:800}
+h1 small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
+.theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav button{border:0;background:none;color:var(--sub);font:inherit;font-weight:700;padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--brand);border-bottom-color:var(--brand)}
+main{padding:20px 0 60px}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
+@media (max-width:800px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.unilist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto}
+@media (max-width:800px){.unilist{flex-direction:row;flex-wrap:wrap;max-height:none}}
+.uni{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;text-align:left}
+.uni.on{border-color:var(--brand);background:var(--brand-soft)}
+.uni .tier{font-size:11.5px;color:var(--sub)}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--sub);font-size:13.5px}
+.deptbtns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dept{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.dept.on{border-color:var(--brand);color:var(--brand);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.tbl th{color:var(--sub);font-weight:700;font-size:12.5px}
+@media (max-width:640px){
+  .tbl thead{display:none}
+  .tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+  .tbl td{display:block;border:0;padding:3px 0}
+  .tbl td[data-l]::before{content:attr(data-l)" · ";color:var(--sub);font-size:12px;font-weight:700}
+}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tbl td:nth-child(2){min-width:90px}
+.tag.교과{background:var(--t-교과)}.tag.종합{background:var(--t-종합)}.tag.논술{background:var(--t-논술)}.tag.정시{background:var(--t-정시)}
+.min-none{color:var(--good);font-weight:700}
+.chk{color:var(--warn)}
+ul.clean{margin:6px 0;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;border-radius:8px;padding:7px 12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.guide{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}
+/* 분석 */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f .hint{font-size:12px;color:var(--sub)}
+.f input[type=number],.f select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.f input[type=range]{width:100%}
+.rv{float:right;color:var(--brand);font-weight:800}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{font-weight:500;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;display:flex;gap:4px;align-items:center}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:70px 1fr 48px;gap:10px;align-items:center}
+.bar .track{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.bar .fill{height:100%;border-radius:7px}
+.bar b{text-align:right}
+.best{border:2px solid var(--brand);background:var(--brand-soft);border-radius:12px;padding:12px 14px;margin:12px 0}
+.reco{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.reco .card{padding:12px}
+.lvl{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px}
+.lvl.안정{background:var(--good-soft);color:var(--good)}
+.lvl.적정{background:var(--brand-soft);color:var(--brand)}
+.lvl.상향{background:var(--warn-soft);color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+@media (max-width:400px){.grid2{grid-template-columns:1fr}}
+.prof h3{margin-top:0;display:flex;gap:8px;align-items:center}
+.tipbox{background:var(--good-soft);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:13.5px;margin-top:8px}
+.chg{border-left:4px solid var(--brand);padding:6px 12px;margin-bottom:12px;background:var(--card);border-radius:0 10px 10px 0}
+.chg b{display:block}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px 16px 40px}
+.hide{display:none}
+@media print{header nav,.theme,.chips,.unilist{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>2028 이공·약학 입시 길잡이<small>화학 · 화학공학 · AI · 약학 지원 고2를 위한 전형 안내 (2028학년도 시행계획 기준)</small></h1>
+      <button class="theme" id="themeBtn" aria-label="화면 테마 바꾸기">🌓</button>
+    </div>
+    <nav id="tabs">
+      <button data-tab="uni" class="on">대학·학과별 전형</button>
+      <button data-tab="analyze">학생 맞춤 분석</button>
+      <button data-tab="profile">전형별 합격형 학생</button>
+      <button data-tab="change">2028 핵심 변화</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">⚠️ 2028학년도 <b>대학입학전형시행계획</b>(2026.4 발표)과 언론 보도를 바탕으로 정리했습니다. 수시 모집요강(2027.5)·정시 모집요강(2027.9)에서 바뀔 수 있으니 지원 전 반드시 <a href="https://www.adiga.kr" target="_blank" rel="noopener">어디가</a>와 각 대학 입학처에서 확인하세요. 성적 기준은 5등급제 첫해라 <b>추정치</b>입니다.</div>
+
+  <!-- 탭1: 대학·학과 -->
+  <section id="tab-uni">
+    <div class="chips" id="majorChips"></div>
+    <div class="layout">
+      <div class="card"><div class="sub" style="margin-bottom:8px">대학을 선택하세요</div><div class="unilist" id="uniList"></div></div>
+      <div class="card" id="uniDetail"></div>
+    </div>
+  </section>
+
+  <!-- 탭2: 분석 -->
+  <section id="tab-analyze" class="hide">
+    <div class="card">
+      <h2>학생 정보 입력</h2>
+      <p class="sub">숫자와 슬라이더를 입력하면 어떤 전형이 유리한지, 어느 대학을 노려볼 만한지 바로 계산합니다.</p>
+      <div class="form">
+        <div class="f"><label>희망 계열</label>
+          <select id="inMajor"><option value="chem">화학과</option><option value="chemEng">화학공학과</option><option value="ai">AI·컴퓨터</option><option value="pharm">약학과</option></select></div>
+        <div class="f"><label>전 과목 내신 평균 <span class="hint">(5등급제, 1.0~5.0)</span></label><input type="number" id="inNaesin" min="1" max="5" step="0.01" value="1.35"></div>
+        <div class="f"><label>국·영·수·과 내신 평균 <span class="hint">(5등급제)</span></label><input type="number" id="inCore" min="1" max="5" step="0.01" value="1.30"></div>
+        <div class="f"><label>모의고사 국·수·영·탐 평균 <span class="hint">(9등급제)</span></label><input type="number" id="inMock" min="1" max="9" step="0.1" value="2.0"></div>
+        <div class="f"><label>수학 모의고사 등급 <span class="hint">(9등급제)</span></label><input type="number" id="inMath" min="1" max="9" step="1" value="2"></div>
+        <div class="f"><label>내신 추세</label>
+          <select id="inTrend"><option value="1">상승</option><option value="0" selected>유지</option><option value="-1">하락</option></select></div>
+        <div class="f"><label>세특 탐구의 깊이 <span class="rv" id="rvDepth"></span></label><input type="range" id="inDepth" min="1" max="5" value="3"><div class="hint">1: 수업 내용 나열 · 5: 스스로 질문→실험·분석→후속 탐구까지</div></div>
+        <div class="f"><label>전공 관련 활동의 일관성 <span class="rv" id="rvFit"></span></label><input type="range" id="inFit" min="1" max="5" value="3"><div class="hint">동아리·진로·교과 활동이 희망 전공과 이어지는 정도</div></div>
+        <div class="f"><label>면접 자신감 <span class="rv" id="rvItv"></span></label><input type="range" id="inItv" min="1" max="5" value="3"><div class="hint">학생부 내용을 논리적으로 설명할 수 있는가</div></div>
+        <div class="f"><label>수리논술 실력 <span class="rv" id="rvEssay"></span></label><input type="range" id="inEssay" min="1" max="5" value="2"><div class="hint">미적분·확률 서술형 풀이, 증명 능력</div></div>
+        <div class="f"><label>출결</label>
+          <select id="inAtt"><option value="2">미인정 결석·지각 없음</option><option value="1">1~2회</option><option value="0">3회 이상</option></select></div>
+        <div class="f" style="grid-column:1/-1"><label>이수했거나 이수 예정인 권장과목 <span class="hint">(희망 계열에 맞게 자동 표시)</span></label><div class="checks" id="inCourses"></div></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="runBtn">분석하기</button>
+        <button class="btn ghost" onclick="window.print()">결과 인쇄</button>
+      </div>
+    </div>
+    <div id="result" class="card hide" style="margin-top:14px"></div>
+  </section>
+
+  <!-- 탭3: 프로필 -->
+  <section id="tab-profile" class="hide">
+    <p class="sub">각 전형에 유리한 학생의 성적 수준과 생활기록부에 담겨야 할 내용입니다. 성적은 5등급제 첫해라 추정치입니다.</p>
+    <div class="grid2" id="profiles"></div>
+    <h3>계열별 권장과목과 세특 탐구 주제 예시</h3>
+    <div class="grid2" id="majorGuides"></div>
+  </section>
+
+  <!-- 탭4: 변화 -->
+  <section id="tab-change" class="hide">
+    <div id="changes"></div>
+    <h3>출처</h3>
+    <ul class="clean" id="sources"></ul>
+  </section>
+</main>
+<footer>진로진학 상담용 참고 자료입니다. 최종 판단은 대학 모집요강과 담임·진로 선생님 상담으로 하세요.</footer>
+
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TIER_NAME = {1:"최상위",2:"상위",3:"중상위",4:"중위"};
+const TYPES = ["교과","종합","논술","정시"];
+const TYPE_COLOR = {교과:"var(--t-교과)",종합:"var(--t-종합)",논술:"var(--t-논술)",정시:"var(--t-정시)"};
+
+/* ---------- 테마 ---------- */
+const root = document.documentElement;
+try{ const t = localStorage.getItem("theme"); if(t) root.dataset.theme = t; }catch(e){}
+$("#themeBtn").onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try{ localStorage.setItem("theme", root.dataset.theme); }catch(e){}
+};
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["uni","analyze","profile","change"].forEach(t => $("#tab-"+t).classList.toggle("hide", t !== b.dataset.tab));
+});
+
+/* ---------- 탭1: 대학·학과 ---------- */
+let curMajor = "all", curUni = UNIVERSITIES[0].id, curDept = null;
+function renderChips(){
+  const opts = [["all","전체"], ...Object.entries(MAJORS).map(([k,v]) => [k, v.label])];
+  $("#majorChips").innerHTML = opts.map(([k,l]) => `<button class="chip ${k===curMajor?"on":""}" data-k="${k}">${l}</button>`).join("");
+  $("#majorChips").querySelectorAll(".chip").forEach(c => c.onclick = () => { curMajor = c.dataset.k; curDept = null; renderChips(); renderUniList(); });
+}
+function visibleUnis(){ return UNIVERSITIES.filter(u => curMajor === "all" || u.majors[curMajor]); }
+function renderUniList(){
+  const list = visibleUnis();
+  if(!list.find(u => u.id === curUni)) curUni = list[0]?.id;
+  $("#uniList").innerHTML = list.map(u => `<button class="uni ${u.id===curUni?"on":""}" data-id="${u.id}"><span>${u.short}</span><span class="tier">${TIER_NAME[u.tier]}</span></button>`).join("");
+  $("#uniList").querySelectorAll(".uni").forEach(b => b.onclick = () => { curUni = b.dataset.id; curDept = null; renderUniList(); });
+  renderUniDetail();
+}
+function minCell(m){
+  if(!m) return "-";
+  if(/^(없음|폐지)/.test(m)) return `<span class="min-none">${esc(m)}</span>`;
+  if(/확인 필요/.test(m)) return `<span class="chk">${esc(m)}</span>`;
+  return esc(m);
+}
+function renderUniDetail(){
+  const u = UNIVERSITIES.find(x => x.id === curUni);
+  if(!u){ $("#uniDetail").innerHTML = "<p>해당 학과가 있는 대학이 없습니다.</p>"; return; }
+  const keys = Object.keys(u.majors).filter(k => curMajor === "all" || k === curMajor);
+  const depts = keys.flatMap(k => u.majors[k].map(d => ({k, d})));
+  if(!curDept || !depts.find(x => x.d === curDept.d)) curDept = depts[0];
+  const pharmOnly = curDept && curDept.k === "pharm";
+  const susiRows = u.susi.map(s => `<tr>
+      <td data-l="유형"><span class="tag ${s.type}">${s.type}</span></td>
+      <td data-l="전형"><b>${esc(s.name)}</b></td>
+      <td data-l="전형방법">${esc(s.method)}</td>
+      <td data-l="수능최저">${minCell(s.min)}</td>
+      <td data-l="참고" class="sub">${esc(s.note)}</td></tr>`).join("");
+  const jsRows = u.jungsi.map(s => `<tr>
+      <td data-l="유형"><span class="tag 정시">정시</span></td>
+      <td data-l="전형"><b>${esc(s.name)}</b></td>
+      <td data-l="전형방법" colspan="2">${esc(s.method)}</td>
+      <td data-l="참고" class="sub">${esc(s.note)}</td></tr>`).join("");
+  const g = curDept ? MAJOR_GUIDE[curDept.k] : null;
+  $("#uniDetail").innerHTML = `
+    <h2>${esc(u.name)}</h2>
+    <div class="sub">분석용 구분: ${TIER_NAME[u.tier]}권 · 학과를 누르면 계열별 준비 가이드가 바뀝니다</div>
+    <div class="deptbtns">${depts.map((x,i) => `<button class="dept ${curDept && x.d===curDept.d?"on":""}" data-i="${i}"><span style="color:${MAJORS[x.k].color}">●</span> ${esc(x.d)}</button>`).join("")}</div>
+    ${pharmOnly ? `<div class="notice" style="margin:6px 0">💊 약학과는 같은 전형이라도 <b>수능최저가 더 높게</b> 설정되는 경우가 많습니다(표의 '약학' 기준 참고).</div>` : ""}
+    <h3>수시</h3>
+    <table class="tbl"><thead><tr><th>유형</th><th>전형</th><th>전형방법</th><th>수능최저</th><th>참고</th></tr></thead><tbody>${susiRows}</tbody></table>
+    <h3>정시</h3>
+    <table class="tbl"><thead><tr><th>유형</th><th>전형</th><th colspan="2">전형방법</th><th>참고</th></tr></thead><tbody>${jsRows}</tbody></table>
+    <h3>2028 달라지는 점</h3>
+    <ul class="clean">${u.changes.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    ${g ? `<div class="guide"><b>${MAJORS[curDept.k].label} 지원자 준비 가이드</b>
+      <div class="sub" style="margin:6px 0 4px">권장 이수과목 (2022 개정)</div>
+      <div class="pills">${g.courses.map(c => `<span class="pill">${esc(c)}</span>`).join("")}</div>
+      <div class="sub" style="margin:10px 0 2px">세특 탐구 주제 예시</div>
+      <ul class="clean">${g.seteuk.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+    <div class="links">
+      <a class="btn" href="${u.url}" target="_blank" rel="noopener">${esc(u.short)} 입학처</a>
+      <a class="btn ghost" href="https://www.adiga.kr" target="_blank" rel="noopener">어디가에서 확인</a>
+    </div>`;
+  $("#uniDetail").querySelectorAll(".dept").forEach(b => b.onclick = () => { curDept = depts[+b.dataset.i]; renderUniDetail(); });
+}
+
+/* ---------- 탭2: 분석 ---------- */
+["Depth","Fit","Itv","Essay"].forEach(k => {
+  const el = $("#in"+k), rv = $("#rv"+k);
+  const upd = () => rv.textContent = el.value + " / 5";
+  el.oninput = upd; upd();
+});
+function renderCourseChecks(){
+  const g = MAJOR_GUIDE[$("#inMajor").value];
+  $("#inCourses").innerHTML = g.courses.map((c,i) => `<label><input type="checkbox" value="${i}" ${i<5?"checked":""}> ${esc(c)}</label>`).join("");
+}
+$("#inMajor").onchange = renderCourseChecks; renderCourseChecks();
+
+const clamp = (v,a=0,b=100) => Math.max(a, Math.min(b, v));
+/* 내신(5등급) → 0~100 : 1.0=100, 1.5≈75, 2.0≈50, 3.0≈10 */
+const nScore = g => clamp(100 - (g - 1) * 50 + (g > 2 ? (g - 2) * 10 : 0));
+/* 모의고사(9등급) → 0~100 : 1.0=100, 2.0≈72, 3.0≈44 */
+const mScore = g => clamp(100 - (g - 1) * 28);
+
+function analyze(){
+  const major = $("#inMajor").value;
+  const naesin = +$("#inNaesin").value, core = +$("#inCore").value, mock = +$("#inMock").value, math = +$("#inMath").value;
+  const trend = +$("#inTrend").value, depth = +$("#inDepth").value, fit = +$("#inFit").value;
+  const itv = +$("#inItv").value, essay = +$("#inEssay").value, att = +$("#inAtt").value;
+  const nCourse = $("#inCourses").querySelectorAll("input:checked").length;
+  const totalCourse = MAJOR_GUIDE[major].courses.length;
+  if(!(naesin>=1 && naesin<=5 && core>=1 && core<=5 && mock>=1 && mock<=9)){ alert("성적 범위를 확인해 주세요. 내신 1.0~5.0, 모의고사 1~9"); return; }
+
+  const N = nScore(naesin), C = nScore(core), M = mScore(mock), MATH = mScore(math);
+  const R = ((depth + fit) / 10) * 70 + (nCourse / totalCourse) * 30;      // 학생부 질
+  const T = trend * 5, A = att * 50;
+  const minOK = mock <= 2.3 ? 1 : mock <= 3 ? 0.6 : 0.25;                    // 수능최저 충족 가능성
+
+  const score = {
+    교과: clamp(0.72 * N + 0.13 * R + 0.10 * M * minOK + 0.05 * A),
+    종합: clamp(0.35 * C + 0.45 * R + 0.12 * (itv * 20) + T + 0.08 * A),
+    논술: clamp(0.5 * (essay * 20) + 0.25 * MATH + 0.15 * M + 0.05 * N + 0.05 * A),
+    정시: clamp(0.62 * M + 0.18 * MATH + 0.12 * N + 0.08 * A),
+  };
+  const ranked = [...TYPES].sort((a,b) => score[b] - score[a]);
+  const best = ranked[0], second = ranked[1];
+
+  /* 이유 설명 */
+  const why = [];
+  const nEqMock = (naesin - 1) * 2 + 1;             // 대략 9등급 체감치로 환산
+  if(nEqMock + 0.5 < mock) why.push("내신이 모의고사보다 상대적으로 강합니다 → <b>수시(교과·종합)</b>가 유리합니다.");
+  else if(mock + 0.5 < nEqMock) why.push("모의고사가 내신보다 강합니다 → <b>정시·논술</b> 경쟁력이 상대적으로 높습니다.");
+  else why.push("내신과 모의고사가 비슷한 수준입니다 → 수시와 정시를 균형 있게 준비하세요.");
+  if(R >= 70) why.push("세특 탐구와 전공 일관성이 좋아 <b>학생부종합</b>에서 강점이 있습니다.");
+  else if(R < 50) why.push("학생부 탐구의 깊이·일관성이 부족합니다. 2학년 2학기~3학년 1학기 세특을 전공 탐구 중심으로 보완하세요.");
+  if(nCourse / totalCourse < 0.6) why.push(`권장과목 이수가 ${nCourse}/${totalCourse}개로 적습니다. 3학년 선택과목에서 <b>${MAJOR_GUIDE[major].courses.filter((_,i)=>![...$("#inCourses").querySelectorAll("input:checked")].map(x=>+x.value).includes(i)).slice(0,3).join(", ")}</b> 등을 고려하세요.`);
+  if(mock <= 2.3) why.push("수능최저(3개 합 6~7 수준)를 맞출 가능성이 높아 <b>최저 있는 전형</b>도 적극 활용할 수 있습니다. 최저가 있으면 실질 경쟁률이 낮아집니다.");
+  else if(mock > 3) why.push("현재 모의고사로는 수능최저 충족이 어렵습니다 → <b>최저 없는 전형</b>(서울대 수시, 고려대 학교추천·계열적합, 연세대 탐구인재형, 동국대 교과·학종 등)을 우선 보세요.");
+  if(essay >= 4 && math <= 2) why.push("수학이 강하고 논술 실력이 좋아 <b>논술전형</b>을 상향 카드로 쓸 만합니다.");
+  if(itv >= 4) why.push("면접 자신감이 높아 <b>면접형 학종</b>(성균관대 과학인재, 고려대 학업우수형, 경희대 면접형 등)이 잘 맞습니다.");
+  if(att === 0) why.push("출결이 여러 대학(서강·이화·중앙·한양 논술 등)에서 감점 요인이 됩니다. 남은 기간 출결 관리가 중요합니다.");
+  if(major === "pharm") why.push("약학과는 같은 대학 내 다른 학과보다 기준이 한 단계 높습니다(추정 기준에 반영함).");
+
+  /* 대학 추천 */
+  const recos = [];
+  UNIVERSITIES.filter(u => u.majors[major]).forEach(u => {
+    const cut = TIER_CUTS[u.tier], pb = major === "pharm" ? PHARM_BONUS : {교과:0,종합:0,mock:0};
+    const opts = [];
+    const kCut = cut.교과 + pb.교과;
+    const jCut = cut.종합 + pb.종합 + (R - 60) / 100 * 0.8;   // 학생부가 좋으면 기준 완화
+    const mCut = cut.mock + pb.mock;
+    const lvl = (mine, c, w) => mine <= c - w ? "안정" : mine <= c + w * 0.3 ? "적정" : mine <= c + w ? "상향" : null;
+    const hasType = t => u.susi.some(s => s.type === t);
+    if(hasType("교과")){ const l = lvl(naesin, kCut, 0.1); if(l) opts.push(["교과", l]); }
+    if(hasType("종합") && (R >= 50 || u.tier >= 3)){ const l = lvl(core, jCut, 0.2); if(l) opts.push(["종합", l]); }
+    if(hasType("논술") && essay >= 3){ const l = lvl(mock, mCut + 0.4, 0.3); if(l) opts.push(["논술", l]); }
+    if(!/폐지/.test(u.jungsi[0].method)){ const l = lvl(mock, mCut, 0.2); if(l) opts.push(["정시", l]); }
+    if(opts.length) recos.push({u, opts});
+  });
+  const ord = {안정:0, 적정:1, 상향:2};
+  recos.sort((a,b) => a.u.tier - b.u.tier || Math.min(...a.opts.map(o=>ord[o[1]])) - Math.min(...b.opts.map(o=>ord[o[1]])));
+
+  $("#result").classList.remove("hide");
+  $("#result").innerHTML = `
+    <h2>분석 결과 — ${MAJORS[major].label} 지원</h2>
+    <div class="bars">${ranked.map(t => `<div class="bar"><span><span class="tag ${t}">${t}</span></span><div class="track"><div class="fill" style="width:${score[t].toFixed(0)}%;background:${TYPE_COLOR[t]}"></div></div><b>${score[t].toFixed(0)}</b></div>`).join("")}</div>
+    <div class="best">👉 가장 유리한 전형: <b>${PROFILES.find(p=>p.type===best).title}</b> · 다음: ${PROFILES.find(p=>p.type===second).title}
+      <div class="sub" style="margin-top:4px">${esc(PROFILES.find(p=>p.type===best).who)}</div></div>
+    <h3>왜 이렇게 나왔나요?</h3>
+    <ul class="clean">${why.map(w => `<li>${w}</li>`).join("")}</ul>
+    <h3>노려볼 만한 대학·전형 (추정)</h3>
+    ${recos.length ? `<div class="reco">${recos.map(r => `<div class="card"><b>${esc(r.u.short)}</b> <span class="sub">${esc(r.u.majors[major][0])}</span>
+      <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${r.opts.map(([t,l]) => `<span><span class="tag ${t}">${t}</span> <span class="lvl ${l}">${l}</span></span>`).join("")}</div></div>`).join("")}</div>`
+      : `<p>현재 입력 기준으로 목록의 대학은 모두 상향 이상입니다. 목록에 없는 다른 대학(수도권·지방 거점국립대 등)도 어디가에서 함께 찾아보세요.</p>`}
+    <p class="sub" style="margin-top:12px">※ 5등급제 첫해라 실제 합격선(입결)이 없습니다. 위 결과는 2027 이전 입결과 등급 비율 변화를 바탕으로 한 대략적인 추정이며, 상담 참고용으로만 사용하세요.</p>`;
+  $("#result").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("#runBtn").onclick = analyze;
+
+/* ---------- 탭3: 프로필 ---------- */
+$("#profiles").innerHTML = PROFILES.map(p => `<div class="card prof">
+  <h3><span class="tag ${p.type}">${p.type}</span> ${p.title}</h3>
+  <p style="margin:0 0 8px">${esc(p.who)}</p>
+  <b>📊 성적 수준</b><ul class="clean">${p.grades.map(g => `<li>${esc(g)}</li>`).join("")}</ul>
+  <b>📝 생활기록부에 담겨야 할 내용</b><ul class="clean">${p.record.map(g => `<li>${esc(g)}</li>`).join("")}</ul>
+  <div class="tipbox">💡 ${esc(p.tip)}</div></div>`).join("");
+$("#majorGuides").innerHTML = Object.entries(MAJOR_GUIDE).map(([k,g]) => `<div class="card">
+  <h3 style="margin-top:0"><span style="color:${MAJORS[k].color}">●</span> ${MAJORS[k].label}</h3>
+  <div class="pills">${g.courses.map(c => `<span class="pill">${esc(c)}</span>`).join("")}</div>
+  <ul class="clean" style="margin-top:10px">${g.seteuk.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+
+/* ---------- 탭4: 변화 ---------- */
+$("#changes").innerHTML = KEY_CHANGES.map(c => `<div class="chg"><b>${esc(c.t)}</b>${esc(c.d)}</div>`).join("");
+$("#sources").innerHTML = SOURCES.map(([t,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
+
+renderChips(); renderUniList();
+</script>
+</body>
+</html>
